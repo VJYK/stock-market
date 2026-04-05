@@ -1,0 +1,52 @@
+<!-- stock-angular-app/src/app/components/stock-card/stock-card.component.html -->
+<div class="card" [ngClass]="[cardClass, flash ? 'card--flash' : '']">
+
+  <!-- Header: name + toggle -->
+  <div class="card__header">
+    <div class="card__identity">
+      <span class="card__symbol">{{ stock.symbol }}</span>
+      <span class="card__name">{{ stock.name }}</span>
+    </div>
+    <button
+      class="toggle-btn"
+      [class.toggle-btn--on]="stock.active"
+      (click)="onToggle()"
+      [attr.aria-label]="(stock.active ? 'Disable ' : 'Enable ') + stock.symbol"
+    >
+      <span class="toggle-btn__track">
+        <span class="toggle-btn__thumb"></span>
+      </span>
+      <span class="toggle-btn__label">{{ stock.active ? 'ON' : 'OFF' }}</span>
+    </button>
+  </div>
+
+  <!-- Price + trend -->
+  <div class="card__price-row">
+    <span class="card__price">{{ formatPrice(stock.currentPrice) }}</span>
+    <span class="card__trend-icon">{{ trendIcon }}</span>
+  </div>
+
+  <!-- Daily stats (shown on mobile + desktop) -->
+  <div class="card__stats">
+    <div class="stat">
+      <span class="stat__label">Day High</span>
+      <span class="stat__value">{{ formatPrice(stock.dailyHigh) }}</span>
+    </div>
+    <div class="stat">
+      <span class="stat__label">Day Low</span>
+      <span class="stat__value">{{ formatPrice(stock.dailyLow) }}</span>
+    </div>
+    <!-- 52-week stats: desktop only via CSS -->
+    <div class="stat stat--desktop">
+      <span class="stat__label">52W High</span>
+      <span class="stat__value">{{ formatPrice(stock.weekHigh52) }}</span>
+    </div>
+    <div class="stat stat--desktop">
+      <span class="stat__label">52W Low</span>
+      <span class="stat__value">{{ formatPrice(stock.weekLow52) }}</span>
+    </div>
+  </div>
+
+  <!-- Disabled overlay label -->
+  <div class="card__off-badge" *ngIf="!stock.active">PAUSED</div>
+</div>

@@ -1,0 +1,218 @@
+// stock-angular-app/src/app/components/stock-card/stock-card.component.scss
+.card {
+  position: relative;
+  border-radius: 16px;
+  padding: 20px 22px;
+  background: #1e1e2e;
+  border: 1.5px solid rgba(255,255,255,0.08);
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  overflow: hidden;
+  min-height: 160px;
+
+  &--up {
+    background: linear-gradient(135deg, #0f2d1a 0%, #1a4d2c 100%);
+    border-color: #2ecc71aa;
+    box-shadow: 0 4px 24px rgba(46, 204, 113, 0.18);
+    .card__price { color: #2ecc71; }
+    .card__trend-icon { color: #2ecc71; }
+  }
+
+  &--down {
+    background: linear-gradient(135deg, #2d0f0f 0%, #4d1a1a 100%);
+    border-color: #e74c3caa;
+    box-shadow: 0 4px 24px rgba(231, 76, 60, 0.18);
+    .card__price { color: #e74c3c; }
+    .card__trend-icon { color: #e74c3c; }
+  }
+
+  &--flat {
+    background: #1e1e2e;
+    .card__price { color: #a0aec0; }
+    .card__trend-icon { color: #718096; }
+  }
+
+  &--off {
+    background: #16161f;
+    border-color: rgba(255,255,255,0.04);
+    filter: grayscale(1);
+    opacity: 0.55;
+    pointer-events: auto;
+
+    .card__price { color: #666; }
+    .toggle-btn { pointer-events: all; }
+  }
+
+  &--flash {
+    animation: priceFlash 0.6s ease;
+  }
+}
+
+@keyframes priceFlash {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.025); }
+  100% { transform: scale(1); }
+}
+
+// ── Header ──────────────────────────────────────
+.card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.card__identity {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.card__symbol {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #e2e8f0;
+  font-family: 'JetBrains Mono', 'Fira Mono', monospace;
+}
+
+.card__name {
+  font-size: 0.72rem;
+  color: #718096;
+  font-weight: 400;
+}
+
+// ── Toggle button ────────────────────────────────
+.toggle-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+
+  &__track {
+    width: 40px;
+    height: 22px;
+    border-radius: 11px;
+    background: #374151;
+    position: relative;
+    transition: background 0.3s;
+    border: 1.5px solid rgba(255,255,255,0.1);
+  }
+
+  &__thumb {
+    position: absolute;
+    top: 2px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #9ca3af;
+    transition: transform 0.3s, background 0.3s;
+  }
+
+  &__label {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #718096;
+    transition: color 0.3s;
+    font-family: monospace;
+  }
+
+  &--on {
+    .toggle-btn__track { background: #22543d; border-color: #2ecc71aa; }
+    .toggle-btn__thumb { transform: translateX(18px); background: #2ecc71; }
+    .toggle-btn__label { color: #2ecc71; }
+  }
+}
+
+// ── Price row ────────────────────────────────────
+.card__price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.card__price {
+  font-size: 1.9rem;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', 'Fira Mono', monospace;
+  letter-spacing: -0.02em;
+  transition: color 0.35s;
+}
+
+.card__trend-icon {
+  font-size: 0.85rem;
+  transition: color 0.35s;
+}
+
+// ── Stats grid ───────────────────────────────────
+.card__stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 16px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  &__label {
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #4a5568;
+    font-weight: 600;
+  }
+
+  &__value {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #a0aec0;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  // Hidden on mobile, shown on desktop via parent media query
+  &--desktop {
+    display: none;
+  }
+}
+
+// ── Off badge ────────────────────────────────────
+.card__off-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  color: #4a5568;
+  border: 1px solid #2d3748;
+  padding: 3px 10px;
+  border-radius: 4px;
+  pointer-events: none;
+  background: rgba(22,22,31,0.7);
+  backdrop-filter: blur(2px);
+}
+
+// ── Desktop breakpoint ───────────────────────────
+@media (min-width: 768px) {
+  .card {
+    min-height: 200px;
+    padding: 24px 26px;
+  }
+
+  .card__price { font-size: 2.2rem; }
+
+  .stat--desktop { display: flex; }
+
+  .card__stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
